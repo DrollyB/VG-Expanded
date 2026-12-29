@@ -1,30 +1,33 @@
-Absolution Dronebay Edition — Clean Runtime Build v1.4.1
+Absolution Dronebay Edition v1.5.0 - Source Package
 
-This is the user-tested v1.4.1 project with diagnostic/testing output removed.
+Base: user-confirmed working v1.4.2 source.
 
-Runtime behavior retained:
-- Creates the separate Absolution Dronebay Edition ship.
-- Uses the Redemption visual model and drone-bay mechanism.
-- Uses Absolution commercial/unlock settings.
-- Retains the six standard Large module slots plus the Large DroneBay and removes the HangarBay.
-- Retains three Large weapon hardpoints.
-- Retains the root and hardpoint generic-tooltip suppression fixes while preserving ItemTooltipSource.
-- Retains the Shipyard registry guard and storyteller availability patch.
-- Hides only the persistent custom ship's renderers while SceneManager.GetActiveScene() is exactly "Main Menu".
-- Restores the original renderer enabled states outside the Main Menu.
+Changes in v1.5.0:
+- Enables the custom ship's own blueprint identity by setting noBlueprint=false.
+- Retains Absolution's noRandomSpawn setting so normal random ship spawning is not changed.
+- Adds a targeted Harmony postfix to ShipBlueprintCostCalculator.GetEligibleShips(int).
+  It appends only the registered Absolution Dronebay Edition when it passes the
+  vanilla blueprint eligibility, supported-size, and unlock-level checks. This
+  bypasses only the vanilla noRandomSpawn exclusion for Trading Guild blueprint stock.
+- Vanilla ShipBlueprintPiece creation, 5% destroyed-ship drop roll, Trading Guild
+  stock-generation odds, piece count, and price calculation are not replaced.
+- Preserves v1.4.2 tooltip, hardpoint, shipyard registry, and Main Menu visibility fixes.
 
-Logging changes:
-- Removed tooltip hover tracing and the diagnostic Harmony hooks for TooltipSource, UITooltip, and CompareTooltip.
-- Removed scene-state snapshots and routine menu-visibility status output.
-- Removed routine ship registration, hardpoint setup, and successful patch-installation details.
-- Retained one concise plugin-loaded message.
-- Retained warnings and errors for actual failures or missing required runtime components, so problems can still be diagnosed.
+Blueprint behavior expected from the vanilla source:
+- The custom ship uses its own identifier, so pieces belong to
+  "Absolution Dronebay Edition" and do not count toward the original Absolution.
+- Its copied Absolution ship role determines the same size category and 14-piece
+  requirement as the original Absolution.
+- Piece value is calculated by vanilla from 10% of the custom ship's shipCost,
+  divided by the required piece count. The Absolution cost multiplier and shop
+  data are retained from the original.
 
-Build:
-1. Extract the ZIP and open the solution in Visual Studio.
-2. Confirm GameRoot in the .csproj points to your Vanguard Galaxy installation.
-3. Build the project.
-4. Replace the existing AbsolutionDronebayEdition.dll in BepInEx/plugins with the newly built DLL.
-5. Confirm the game loads Absolution Dronebay Edition 1.4.1.
+Build requirements:
+- Windows / Visual Studio with .NET SDK supporting netstandard2.1.
+- GameRoot in the project file is set to the user's established install path:
+  Y:\SteamLibrary\steamapps\common\Vanguard Galaxy
+- BepInEx 5.4.23.5 and the game's managed assemblies must be present there.
 
-The plugin version remains 1.4.1 because this is a logging cleanup, not a gameplay/runtime feature revision. The submitted v1.4.1 was the user's known-good version; this cleaned source has not yet been compiled or tested in-game. Keep the original ZIP as a rollback copy.
+Important: This is a source revision, not a compiled or in-game-tested release.
+The compiler and game runtime were not available in this environment. Build and
+verify before installing. Keep v1.4.2 as the known-good rollback DLL.
